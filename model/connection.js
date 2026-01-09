@@ -1,7 +1,13 @@
 import mongoose from "mongoose";
 
-const url = "mongodb://localhost:27017/bakemeblush";
+const connectDB = async () => {
+  try {
+    await mongoose.connect(process.env.MONGO_URL);
+    console.log("✅ MongoDB Atlas Connected");
+  } catch (error) {
+    console.error("❌ MongoDB Connection Failed:", error.message);
+    process.exit(1);
+  }
+};
 
-mongoose.connect(url);
-
-console.log("Database connected successfully");
+export default connectDB;

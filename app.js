@@ -2,12 +2,15 @@ import express from "express";
 import cors from "cors";
 import fileUpload from "express-fileupload";
 import dotenv from "dotenv";
+import connectDB from "./model/connection.js";
 
 dotenv.config();
 
 import "./model/connection.js";
 
 const app = express();
+
+connectDB();
 
 // Middleware
 app.use(cors());
